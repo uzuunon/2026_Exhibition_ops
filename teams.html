@@ -3,28 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>전시 운영팀 — 업무 분장</title>
+<title>전시운영팀 업무목록</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1a1a1a;
     --ink-soft: #4a4a4a;
     --ink-faint: #8a8a8a;
     --line: #d8d8d8;
-    --paper: #fafaf8;
-    --accent: #1a1a1a;
+    --paper: #ffffff;
   }
 
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
   }
 
   body {
@@ -53,9 +48,8 @@
   }
 
   .eyebrow {
-    font-family: 'Cormorant Garamond', serif;
     font-size: 11px;
-    font-style: italic;
+    font-weight: 400;
     color: var(--ink-faint);
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -63,18 +57,13 @@
   }
 
   .title {
-    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
-    font-weight: 300;
-    font-size: 48px;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     color: var(--ink);
     margin-bottom: 28px;
-  }
-
-  .title .italic {
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
   }
 
   .intro {
@@ -84,7 +73,7 @@
     line-height: 1.8;
   }
 
-  /* Section rows — mimicking the reference */
+  /* Section rows */
   .row {
     display: grid;
     grid-template-columns: 200px 1fr;
@@ -99,34 +88,33 @@
   }
 
   .row-label {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--ink);
-    font-weight: 400;
+    font-weight: 500;
     padding-top: 2px;
     letter-spacing: 0.02em;
   }
 
   .row-label .num {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
     font-size: 11px;
+    font-weight: 400;
     color: var(--ink-faint);
     display: block;
     margin-bottom: 6px;
     letter-spacing: 0.1em;
   }
 
-  .row-content {
-    max-width: 540px;
+  .row-label .sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
   }
 
-  .row-tagline {
-    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ink-soft);
-    margin-bottom: 18px;
-    line-height: 1.6;
+  .row-content {
+    max-width: 560px;
   }
 
   .task-list {
@@ -155,35 +143,16 @@
   }
 
   .task-list .marker {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
     color: var(--ink-faint);
     font-size: 11px;
+    font-weight: 400;
     min-width: 22px;
     letter-spacing: 0.05em;
   }
 
   .task-strong {
     color: var(--ink);
-    font-weight: 400;
-  }
-
-  .more-link {
-    display: inline-block;
-    margin-top: 28px;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--ink);
-    text-decoration: none;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--ink);
-    transition: letter-spacing 0.3s ease, opacity 0.3s ease;
-  }
-
-  .more-link:hover {
-    letter-spacing: 0.35em;
-    opacity: 0.6;
+    font-weight: 500;
   }
 
   /* Footer */
@@ -200,9 +169,8 @@
   }
 
   .colophon .mark {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 16px;
+    font-size: 14px;
+    font-weight: 500;
     color: var(--ink);
   }
 
@@ -217,7 +185,6 @@
   .row:nth-child(2) { animation-delay: 0.15s; }
   .row:nth-child(3) { animation-delay: 0.25s; }
   .row:nth-child(4) { animation-delay: 0.35s; }
-  .row:nth-child(5) { animation-delay: 0.45s; }
 
   .masthead {
     opacity: 0;
@@ -237,7 +204,7 @@
       padding: 60px 28px 80px;
     }
     .title {
-      font-size: 34px;
+      font-size: 30px;
     }
     .row {
       grid-template-columns: 1fr;
@@ -245,7 +212,7 @@
       padding: 36px 0;
     }
     .row-label {
-      font-size: 13px;
+      font-size: 14px;
     }
     .masthead {
       margin-bottom: 60px;
@@ -265,7 +232,7 @@
 
   <header class="masthead">
     <div class="eyebrow">Exhibition Operations &nbsp;·&nbsp; 2026</div>
-    <h1 class="title">전시 운영<br><span class="italic">업무 분장표</span></h1>
+    <h1 class="title">전시운영팀 업무목록</h1>
     <p class="intro">
       각 팀이 맡은 역할과 책임을 정리한 문서입니다.
     </p>
@@ -287,7 +254,6 @@
         <li><span class="marker">vi.</span><span><span class="task-strong">온라인용 그래픽 소스 제공</span> — SNS 카드뉴스, 웹사이트용 이미지 등 (온라인팀과 협업)</span></li>
         <li><span class="marker">vii.</span><span><span class="task-strong">인쇄·제작 업체 컨택 및 견적 관리</span></span></li>
       </ul>
-      <a href="#" class="more-link">Learn more</a>
     </div>
   </section>
 
@@ -308,7 +274,6 @@
         <li><span class="marker">vii.</span><span><span class="task-strong">방문자 데이터 수집</span> — 사전 예약 시스템, QR 방명록, 통계 정리</span></li>
         <li><span class="marker">viii.</span><span><span class="task-strong">메이킹 필름</span></span></li>
       </ul>
-      <a href="#" class="more-link">Learn more</a>
     </div>
   </section>
 
@@ -316,8 +281,8 @@
   <section class="row">
     <div class="row-label">
       <span class="num">03 / Team</span>
-      전시팀<br>
-      <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; color: var(--ink-faint); font-weight: 300;">offline</span>
+      전시팀
+      <span class="sub">offline</span>
     </div>
     <div class="row-content">
       <ul class="task-list">
@@ -331,7 +296,6 @@
         <li><span class="marker">viii.</span><span><span class="task-strong">안전·보험·보안 관리</span> — 작품 파손 대비, CCTV/경비, 보험 가입</span></li>
         <li><span class="marker">ix.</span><span><span class="task-strong">철수 및 원상복구</span></span></li>
       </ul>
-      <a href="#" class="more-link">Learn more</a>
     </div>
   </section>
 
@@ -344,9 +308,8 @@
     <div class="row-content">
       <ul class="task-list">
         <li><span class="marker">i.</span><span><span class="task-strong">프로필 사진 준비</span> — 6월 말까지 각각 파일로 준비 (업체 컨택 등 집행부 내에서 논의해서 결정)</span></li>
-        <li><span class="marker">ii.</span><span style="color: var(--ink-faint); font-style: italic; font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;">추가 예정 ⏤</span></li>
+        <li><span class="marker">ii.</span><span style="color: var(--ink-faint);">추가 예정</span></li>
       </ul>
-      <a href="#" class="more-link">Learn more</a>
     </div>
   </section>
 
@@ -357,7 +320,7 @@
     </div>
     <div style="text-align: right;">
       No. 001 / Working Draft<br>
-      <span style="font-family: 'Cormorant Garamond', serif; font-style: italic;">last revised May 2026</span>
+      <span>last revised May 2026</span>
     </div>
   </footer>
 
