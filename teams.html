@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전시 운영팀 — 업무 분장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-faint: #8a8a8a;
+    --line: #d8d8d8;
+    --paper: #fafaf8;
+    --accent: #1a1a1a;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 100px 60px 120px;
+  }
+
+  /* Header */
+  .masthead {
+    margin-bottom: 100px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 60px;
+  }
+
+  .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--ink-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .title .italic {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .intro {
+    max-width: 520px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* Section rows — mimicking the reference */
+  .row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 80px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .row:first-of-type {
+    padding-top: 8px;
+  }
+
+  .row-label {
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 400;
+    padding-top: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  .row-label .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .row-content {
+    max-width: 540px;
+  }
+
+  .row-tagline {
+    font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .task-list {
+    list-style: none;
+  }
+
+  .task-list li {
+    padding: 10px 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.7;
+    border-bottom: 1px dotted #e8e8e6;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+  }
+
+  .task-list li:last-child {
+    border-bottom: none;
+  }
+
+  .task-list li:hover {
+    color: var(--ink);
+    padding-left: 6px;
+  }
+
+  .task-list .marker {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 11px;
+    min-width: 22px;
+    letter-spacing: 0.05em;
+  }
+
+  .task-strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .more-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--ink);
+    transition: letter-spacing 0.3s ease, opacity 0.3s ease;
+  }
+
+  .more-link:hover {
+    letter-spacing: 0.35em;
+    opacity: 0.6;
+  }
+
+  /* Footer */
+  .colophon {
+    margin-top: 100px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .colophon .mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  /* Subtle entrance */
+  .row {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .row:nth-child(1) { animation-delay: 0.05s; }
+  .row:nth-child(2) { animation-delay: 0.15s; }
+  .row:nth-child(3) { animation-delay: 0.25s; }
+  .row:nth-child(4) { animation-delay: 0.35s; }
+  .row:nth-child(5) { animation-delay: 0.45s; }
+
+  .masthead {
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .container {
+      padding: 60px 28px 80px;
+    }
+    .title {
+      font-size: 34px;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 36px 0;
+    }
+    .row-label {
+      font-size: 13px;
+    }
+    .masthead {
+      margin-bottom: 60px;
+      padding-bottom: 40px;
+    }
+    .colophon {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="masthead">
+    <div class="eyebrow">Exhibition Operations &nbsp;·&nbsp; 2026</div>
+    <h1 class="title">전시 운영<br><span class="italic">업무 분장표</span></h1>
+    <p class="intro">
+      각 팀이 맡은 역할과 책임을 정리한 문서입니다.
+    </p>
+  </header>
+
+  <!-- Row 1: 디자인팀 -->
+  <section class="row">
+    <div class="row-label">
+      <span class="num">01 / Team</span>
+      디자인팀
+    </div>
+    <div class="row-content">
+      <ul class="task-list">
+        <li><span class="marker">i.</span><span><span class="task-strong">메인 비주얼·포스터 제작</span> — 전시 컨셉을 담은 키 비주얼, 포스터, 리플렛</span></li>
+        <li><span class="marker">ii.</span><span><span class="task-strong">도록(카탈로그) 디자인 및 편집</span> — 작가별 페이지 레이아웃, 작품 이미지 정리, 인쇄 입고</span></li>
+        <li><span class="marker">iii.</span><span><span class="task-strong">전시 아이덴티티(BI) 개발</span> — 로고, 타이포그래피, 컬러 시스템</span></li>
+        <li><span class="marker">iv.</span><span><span class="task-strong">홍보물 디자인</span> — 현수막, 배너, 초청장, 명함, 굿즈(에코백·뱃지 등)</span></li>
+        <li><span class="marker">v.</span><span><span class="task-strong">사이니지 디자인</span> — 전시장 입구 사인, 작가/작품 캡션, 동선 안내물</span></li>
+        <li><span class="marker">vi.</span><span><span class="task-strong">온라인용 그래픽 소스 제공</span> — SNS 카드뉴스, 웹사이트용 이미지 등 (온라인팀과 협업)</span></li>
+        <li><span class="marker">vii.</span><span><span class="task-strong">인쇄·제작 업체 컨택 및 견적 관리</span></span></li>
+      </ul>
+      <a href="#" class="more-link">Learn more</a>
+    </div>
+  </section>
+
+  <!-- Row 2: 온라인팀 -->
+  <section class="row">
+    <div class="row-label">
+      <span class="num">02 / Team</span>
+      온라인팀
+    </div>
+    <div class="row-content">
+      <ul class="task-list">
+        <li><span class="marker">i.</span><span><span class="task-strong">공식 웹사이트 제작·운영</span> — 작가 소개, 작품 아카이브, 전시 정보 페이지</span></li>
+        <li><span class="marker">ii.</span><span><span class="task-strong">SNS 운영</span> — 인스타그램, 페이스북 등 계정 기획·콘텐츠 업로드·일정 관리</span></li>
+        <li><span class="marker">iii.</span><span><span class="task-strong">온라인 도록·뷰잉룸</span> — 웹 도록, 온라인 갤러리, VR/3D 전시</span></li>
+        <li><span class="marker">iv.</span><span><span class="task-strong">홍보 콘텐츠 제작</span> — 카드뉴스, 작가 인터뷰 영상, 티저, 메이킹 영상</span></li>
+        <li><span class="marker">v.</span><span><span class="task-strong">언론·외부 매체 컨택</span> — 보도자료 배포, 매거진/블로그 협업</span></li>
+        <li><span class="marker">vi.</span><span><span class="task-strong">오프닝·전시 기간 라이브</span> — 스케치 영상 촬영 및 업로드</span></li>
+        <li><span class="marker">vii.</span><span><span class="task-strong">방문자 데이터 수집</span> — 사전 예약 시스템, QR 방명록, 통계 정리</span></li>
+        <li><span class="marker">viii.</span><span><span class="task-strong">메이킹 필름</span></span></li>
+      </ul>
+      <a href="#" class="more-link">Learn more</a>
+    </div>
+  </section>
+
+  <!-- Row 3: 전시팀 -->
+  <section class="row">
+    <div class="row-label">
+      <span class="num">03 / Team</span>
+      전시팀<br>
+      <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; color: var(--ink-faint); font-weight: 300;">offline</span>
+    </div>
+    <div class="row-content">
+      <ul class="task-list">
+        <li><span class="marker">i.</span><span><span class="task-strong">전시장 섭외 및 대관 계약</span> — 일정, 비용, 사용 규정 확인</span></li>
+        <li><span class="marker">ii.</span><span><span class="task-strong">공간 도면 및 작품 배치(레이아웃) 기획</span> — 작가별 부스 분배, 동선 설계</span></li>
+        <li><span class="marker">iii.</span><span><span class="task-strong">설치·철수 일정 관리</span> — 반입/반출 스케줄, 작가 가이드 공지</span></li>
+        <li><span class="marker">iv.</span><span><span class="task-strong">전시 시공</span> — 가벽·페인팅, 조명, 좌대, 모니터·프로젝터 등 장비 세팅</span></li>
+        <li><span class="marker">v.</span><span><span class="task-strong">캡션·월텍스트 부착, 사이니지 설치</span></span></li>
+        <li><span class="marker">vi.</span><span><span class="task-strong">오프닝 행사 기획·운영</span> — 케이터링, 음향, 진행 순서, 내빈 응대</span></li>
+        <li><span class="marker">vii.</span><span><span class="task-strong">전시 기간 도슨트·당번 운영</span> — 작가 로테이션, 방문객 응대 매뉴얼</span></li>
+        <li><span class="marker">viii.</span><span><span class="task-strong">안전·보험·보안 관리</span> — 작품 파손 대비, CCTV/경비, 보험 가입</span></li>
+        <li><span class="marker">ix.</span><span><span class="task-strong">철수 및 원상복구</span></span></li>
+      </ul>
+      <a href="#" class="more-link">Learn more</a>
+    </div>
+  </section>
+
+  <!-- Row 4: 집행부 -->
+  <section class="row">
+    <div class="row-label">
+      <span class="num">04 / Team</span>
+      집행부
+    </div>
+    <div class="row-content">
+      <ul class="task-list">
+        <li><span class="marker">i.</span><span><span class="task-strong">프로필 사진 준비</span> — 6월 말까지 각각 파일로 준비 (업체 컨택 등 집행부 내에서 논의해서 결정)</span></li>
+        <li><span class="marker">ii.</span><span style="color: var(--ink-faint); font-style: italic; font-family: 'Cormorant Garamond', 'Noto Serif KR', serif;">추가 예정 ⏤</span></li>
+      </ul>
+      <a href="#" class="more-link">Learn more</a>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <span class="mark">Exhibition Ops</span><br>
+      <span style="margin-top: 6px; display: inline-block;">2026 Internal Document</span>
+    </div>
+    <div style="text-align: right;">
+      No. 001 / Working Draft<br>
+      <span style="font-family: 'Cormorant Garamond', serif; font-style: italic;">last revised May 2026</span>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
